@@ -14,12 +14,23 @@ $ sudo apt-get install refind
 
 ### Configuring:
 
+While in the rEFInd boot menu, there may be unwanted settings which you can hide by pressing the delete key while highlighted. 
+
 ### Themes:
 
 There are multiple third party theme options here:
 
 I prefer the minimal theme by Evan Purkhiser: [https://github.com/EvanPurkhiser/rEFInd-minimal](https://github.com/EvanPurkhiser/rEFInd-minimal)
 
+To install the minimal theme create a `themes` folder in the rEFInd boot directory at `/boot/efi/EFI/refind`
+
+clone the repository using this command:
+
+```
+git clone https://github.com/EvanPurkhiser/rEFInd-minimal.git
+```
+
+add `include themes/rEFInd-minimal/theme.conf` at the end of `refind.conf`
 
 
 
