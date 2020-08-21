@@ -40,7 +40,7 @@ Before setting the minimal theme, in the default refind boot menu you can press 
 
 to enable the reboot button along with the shutdown button you can add 
 
-`showtools shutdown reboot`
+`showtools shutdown,reboot`
 
 at the end of `themes/rEFInd-minimal/theme.conf`
 
