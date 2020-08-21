@@ -36,7 +36,7 @@ add `include themes/rEFInd-minimal/theme.conf` at the end of `refind.conf`
 
 Before setting the minimal theme, in the default refind boot menu you can press the `del` key when highlighting an option to hide it. for some reason this doesn't work when the minimal theme is enabled. 
 
-### enable reboot
+### Enable Reboot
 
 to enable the reboot button along with the shutdown button you can add 
 
