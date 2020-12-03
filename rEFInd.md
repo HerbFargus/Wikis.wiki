@@ -36,6 +36,8 @@ add `include themes/rEFInd-minimal/theme.conf` at the end of `refind.conf`
 
 Before setting the minimal theme, in the default refind boot menu you can press the `del` key when highlighting an option to hide it. This won't work when the minimal theme is enabled unless you comment out `showtools`.
 
+by default the hidden tags are stored in NVRAM but you can specify the be stored in the filesystem instead with the `use_nvram false` tag. The hidden tags will then be stored at `
+
 ### Enable Reboot
 
 to enable the reboot button along with the shutdown button you can add 
