@@ -36,7 +36,26 @@ add `include themes/rEFInd-minimal/theme.conf` at the end of `refind.conf`
 
 Before setting the minimal theme, in the default refind boot menu you can press the `del` key when highlighting an option to hide it. This won't work when the minimal theme is enabled unless you comment out `showtools`.
 
-by default the hidden tags are stored in NVRAM but you can specify the be stored in the filesystem instead with the `use_nvram false` tag. The hidden tags will then be stored at `
+by default the hidden tags are stored in NVRAM but you can specify the be stored in the filesystem instead with the `use_nvram false` tag. The hidden tags will then be stored at `/boot/efi/EFI/refind/vars/HiddenTags` but in binary form. In my case these were the two hidden tags I didn't want to see:
+
+```
+\EFI\ubuntu\grubx64.efi
+\EFI\BOOT\bootx64.efi
+```
+
+whereas I wanted to keep the following tags for my Linux Mint and Windows partitions:
+
+```
+tbd
+```
+
+You can also specify specific files not to search in with the following in `/boot/efi/EFI/refind/refind.conf`
+
+```
+dont_scan_volumes ESP7,BadVolume
+dont_scan_dirs EFI/ignore,BigDisk:/EFI/OldOS
+dont_scan_files badloader.efi,EFI/ignoreme/boring.efi,MyDisk:/EFI/someos/grubx64.efi 
+```
 
 ### Enable Reboot
 
