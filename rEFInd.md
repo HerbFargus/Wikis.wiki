@@ -171,7 +171,7 @@ This is my default refind.conf
 # shortcut key. If no matching shortcut is found, rEFInd displays its
 # menu with no timeout.
 #
-timeout 20
+#timeout 20
 
 # Normally, when the timeout period has passed, rEFInd boots the
 # default_selection. If the following option is uncommented, though,
@@ -559,6 +559,7 @@ timeout 20
 # items from the default list are likely to appear.
 #
 #dont_scan_files shim.efi,MokManager.efi
+dont_scan_files +,grubx64.efi,bootx64.efi
 
 # Scan for Linux kernels that lack a ".efi" filename extension. This is
 # useful for better integration with Linux distributions that provide
@@ -816,6 +817,7 @@ menuentry "My macOS" {
 }
 
 include themes/rEFInd-minimal/theme.conf
+
 
 ```
 
