@@ -60,6 +60,13 @@ dont_scan_dirs EFI/ignore,BigDisk:/EFI/OldOS
 dont_scan_files badloader.efi,EFI/ignoreme/boring.efi,MyDisk:/EFI/someos/grubx64.efi 
 ```
 
+### Timeout
+
+Timeout in seconds for the main menu screen. Setting the timeout to 0 disables automatic booting (i.e., no timeout). Setting it to -1 causes an immediate boot to the default OS *UNLESS* a keypress is in the buffer when rEFInd launches, in which case that keypress is interpreted as a shortcut key. If no matching shortcut is found, rEFInd displays its menu with no timeout. 
+
+I set mine to zero because I have an odd bios bug with my GPU that doesn't re-enable my display on reboot from linux for some reason so I need to replug the HDMI cables to get it to show up.
+
+
 ### Enable Reboot
 
 to enable the reboot button along with the shutdown button you can add 
