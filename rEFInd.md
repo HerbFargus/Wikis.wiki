@@ -171,7 +171,7 @@ This is my default refind.conf
 # shortcut key. If no matching shortcut is found, rEFInd displays its
 # menu with no timeout.
 #
-#timeout 20
+timeout 0
 
 # Normally, when the timeout period has passed, rEFInd boots the
 # default_selection. If the following option is uncommented, though,
