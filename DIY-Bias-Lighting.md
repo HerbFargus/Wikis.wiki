@@ -15,3 +15,5 @@ Ideas of how to implement it:
 Some things to also consider is the processing overhead on something underpowered like a pi.
 
 Ideally I want to use python.
+
+Look into pillow https://pillow.readthedocs.io/en/stable/
