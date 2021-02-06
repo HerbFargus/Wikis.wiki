@@ -17,3 +17,9 @@ Some things to also consider is the processing overhead on something underpowere
 Ideally I want to use python.
 
 Look into pillow https://pillow.readthedocs.io/en/stable/
+
+Also could utilise numpy and opencv
+
+Another idea is to have the cursor drive the rgb values for where the mouse is. 
+
+https://stackoverflow.com/questions/1605350/how-can-i-grab-the-color-of-a-pixel-on-my-desktop-linux
