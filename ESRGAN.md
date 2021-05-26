@@ -64,6 +64,12 @@ https://ffmpeg.org/download.html#build-windows
 
 Workflow:
 
+You can clip a small part of the video for testing first:
+
+```
+ffmpeg -i input.mp4 -ss 00:01:00 -to 00:01:10 -c:v copy -c:a copy output.mp4
+```
+
 Split video into frames using FF-Utils or you can manually use a script for extra modifications like deinterlace, scaling, etc:
 
 ```
@@ -73,5 +79,9 @@ ffmpeg -i .\test.mkv -vf "yadif=0, fps=23.976, scale=640:480" -c:v libx264 -b:v 
 Run Cupscale to upscale the extracted frames
 
 Combine frames back together with Cupscale or use custom ffmpeg script for added options
+
+You can combine the audio back without re-encoding (eg combines first video with audio of second):
+
+ffmpeg -i input_0.mp4 -i input_1.mp4 -c copy -map 0:0 -map 1:1 -shortest out.mp4
 
 
