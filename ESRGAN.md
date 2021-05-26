@@ -73,7 +73,7 @@ ffmpeg -i input.mp4 -map 0:0 -map 0:3 -ss 00:01:30 -to 00:01:40 -c:v copy -c:a c
 Split video into frames using FF-Utils or you can manually use a script for extra modifications like deinterlace, scaling, etc:
 
 ```
-ffmpeg -i input.mkv -map 0:0 -map 0:3 -vf "yadif=0, fps=23.976, scale=640:480" -c:v libx264 -b:v 8M -c:a copy output.mkv
+ffmpeg -i input.mkv -map 0:0 -map 0:3 -vf "yadif=0, fps=24000/1001, scale=640:480" -c:v libx264 -b:v 8M -c:a copy output.mkv
 ```
 
 Run Cupscale to upscale the extracted frames
