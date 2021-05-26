@@ -73,18 +73,31 @@ ffmpeg -i input.mp4 -map 0:0 -map 0:3 -ss 00:01:30 -to 00:01:40 -c:v copy -c:a c
 Split video into frames using FF-Utils or you can manually use a script for extra modifications like deinterlace, scaling, etc:
 
 ```
-ffmpeg -i .\test.mkv -vf "yadif=0, fps=23.976, scale=640:480" -c:v libx264 -b:v 8M -c:a copy testyadif.mkv
+ffmpeg -i input.mkv -map 0:0 -map 0:3 -vf "yadif=0, fps=23.976, scale=640:480" -c:v libx264 -b:v 8M -c:a copy output.mkv
 ```
 
 Run Cupscale to upscale the extracted frames
 
 Combine frames back together with Cupscale or use custom ffmpeg script for added options
 
-Here's an example of a manual ffmpeg command:
+Here's an example of a manual ffmpeg command (bit janky on windows):
 
 ```
 ffmpeg -r 29.976 -f image2 -pattern_type glob -i '??/*.png' -vcodec libx265 -crf 16 -pix_fmt yuv420p output.mkv
 ```
+
+convert container back to mkv from mp4:
+
+```
+ffmpeg -i input.mp4 -vcodec copy -acodec copy output.mkv
+```
+
+Convert to 1080p:
+
+```
+ffmpeg -i input.mkv -s 1440x1080 -c:a copy output.mkv
+```
+
 
 You can combine the audio back without re-encoding (eg combines first video with audio of second):
 
