@@ -64,10 +64,10 @@ https://ffmpeg.org/download.html#build-windows
 
 Workflow:
 
-You can clip a small part of the video for testing first:
+You can clip a small part of the video for testing first (in this example I'm taking the video stream and the 3rd audio stream):
 
 ```
-ffmpeg -i input.mp4 -ss 00:01:00 -to 00:01:10 -c:v copy -c:a copy output.mp4
+ffmpeg -i input.mp4 -map 0:0 -map 0:3 -ss 00:01:30 -to 00:01:40 -c:v copy -c:a copy output.mp4
 ```
 
 Split video into frames using FF-Utils or you can manually use a script for extra modifications like deinterlace, scaling, etc:
