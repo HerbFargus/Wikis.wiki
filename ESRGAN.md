@@ -86,6 +86,12 @@ Here's an example of a manual ffmpeg command (bit janky on windows):
 ffmpeg -r 29.976 -f image2 -pattern_type glob -i '??/*.png' -vcodec libx265 -crf 16 -pix_fmt yuv420p output.mkv
 ```
 
+This is a similar windows version:
+
+```
+ffmpeg -f image2 -framerate 23.976 -pattern_type sequence -i "%08d-4x_DigitalFrames_2.5.png" -vcodec libx264 -crf 16 -pix_fmt yuv420p imagetest.mkv
+```
+
 convert container back to mkv from mp4:
 
 ```
