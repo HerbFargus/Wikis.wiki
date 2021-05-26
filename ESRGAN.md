@@ -80,6 +80,12 @@ Run Cupscale to upscale the extracted frames
 
 Combine frames back together with Cupscale or use custom ffmpeg script for added options
 
+Here's an example of a manual ffmpeg command:
+
+```
+ffmpeg -r 29.976 -f image2 -pattern_type glob -i '??/*.png' -vcodec libx265 -crf 16 -pix_fmt yuv420p output.mkv
+```
+
 You can combine the audio back without re-encoding (eg combines first video with audio of second):
 
 ffmpeg -i input_0.mp4 -i input_1.mp4 -c copy -map 0:0 -map 1:1 -shortest out.mp4
