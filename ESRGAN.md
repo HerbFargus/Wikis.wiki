@@ -91,11 +91,10 @@ This is a similar windows version:
 ```
 ffmpeg -f image2 -framerate 23.976 -pattern_type sequence -i "%08d-4x_DigitalFrames_2.5.png" -vcodec libx264 -crf 16 -pix_fmt yuv420p imagetest.mkv
 ```
-
-convert container back to mkv from mp4:
+Or a much higher quality version:
 
 ```
-ffmpeg -i input.mp4 -vcodec copy -acodec copy output.mkv
+ffmpeg -r 23.976 -f image2 -s 2560x1920 -i "%08d-4x_DigitalFrames_2.5.png" -c:v libx264 -preset veryslow -crf 13 -pix_fmt yuv420p -profile:v high -level:v 4.1 -refs 4 -bf 3 qualitytest.mkv
 ```
 
 Convert to 1080p:
@@ -104,9 +103,16 @@ Convert to 1080p:
 ffmpeg -i input.mkv -s 1440x1080 -c:a copy output.mkv
 ```
 
-
 You can combine the audio back without re-encoding (eg combines first video with audio of second):
 
 ffmpeg -i input_0.mp4 -i input_1.mp4 -c copy -map 0:0 -map 1:1 -shortest out.mp4
 
+
+Other notes:
+
+convert container back to mkv from mp4:
+
+```
+ffmpeg -i input.mp4 -vcodec copy -acodec copy output.mkv
+```
 
