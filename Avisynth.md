@@ -47,3 +47,22 @@ Utilities:
 AvsPmod:
 
 https://github.com/gispos/AvsPmod/releases
+
+AVSInfoTool:
+
+https://www.mediafire.com/folder/x6f7yqjufdg7c/Groucho%27s_Avisynth_Stuff
+
+Virtualdub2:
+
+https://sourceforge.net/projects/vdfiltermod/
+
+move all non utility plugins to the plugins folder:
+
+C:\Program Files (x86)\AviSynth+\plugins64+
+
+Copy libfftw3f-3.dll and recopy and rename to FFTW3.dll
+
+place in C:\Windows\SysWOW64
+
+
+
