@@ -44,3 +44,6 @@ http://www.fftw.org/install/windows.html
 
 Utilities:
 
+AvsPmod:
+
+https://github.com/gispos/AvsPmod/releases
